@@ -1,4 +1,4 @@
-﻿namespace ListaGenerica.Models
+﻿namespace GenericList.Models
 {
     public class Node<T>
     {

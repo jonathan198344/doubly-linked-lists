@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace ListaGenerica.Models
+﻿namespace GenericList.Models
 {
     public class DoublyLinkedList<T> where T : IComparable<T>
     {
         public Node<T> Head { get; set; }
         public Node<T> Tail { get; set; }
 
-        // 1. Adicionar (Siempre en orden ascendente)
+
         public void Add(T data)
         {
             Node<T> newNode = new Node<T>(data);
@@ -45,7 +41,7 @@ namespace ListaGenerica.Models
             }
         }
 
-        // 2 & 3. Mostrar
+
         public void DisplayForward() => Print(Head, true);
         public void DisplayBackward() => Print(Tail, false);
 
@@ -60,7 +56,7 @@ namespace ListaGenerica.Models
             Console.WriteLine("NULL");
         }
 
-        // 4. Ordenar Descendente (Invierte los punteros físicamente)
+
         public void SortDescending()
         {
             Node<T> current = Head;
@@ -75,7 +71,7 @@ namespace ListaGenerica.Models
             if (temp != null) Head = temp.Previous;
         }
 
-        // 5. Mostrar Modas
+
         public void ShowModes()
         {
             var counts = new Dictionary<T, int>();
@@ -89,10 +85,9 @@ namespace ListaGenerica.Models
 
             int max = counts.Values.Max();
             var modes = counts.Where(x => x.Value == max).Select(x => x.Key);
-            Console.WriteLine($"Moda(s) [Frecuencia {max}]: " + string.Join(", ", modes));
+            Console.WriteLine($"Mode(s) [Frequency {max}]: " + string.Join(", ", modes));
         }
 
-        // 6. Mostrar Gráfico
         public void ShowGraph()
         {
             var counts = new Dictionary<T, int>();
@@ -107,7 +102,6 @@ namespace ListaGenerica.Models
                 Console.WriteLine($"{item.Key} {new string('*', item.Value)}");
         }
 
-        // 7. Existe
         public bool Exists(T data)
         {
             Node<T> current = Head;
@@ -119,7 +113,6 @@ namespace ListaGenerica.Models
             return false;
         }
 
-        // 8. Eliminar una ocurrencia
         public void RemoveFirst(T data)
         {
             Node<T> current = Head;
